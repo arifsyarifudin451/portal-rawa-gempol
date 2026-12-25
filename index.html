@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="terang">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SD N Rawa Gempol — Portal Profil, Akademik & SPMB Digital</title>
+  <meta name="description" content="Portal resmi SD Negeri Rawa Gempol, Kec. Sepatan Timur, Kab. Tangerang: profil sekolah, guru & tenaga kependidikan, jadwal pelajaran, ekstrakurikuler, dan Sistem Penerimaan Murid Baru (SPMB) daring.">
+  <meta name="theme-color" content="#0B1F4B">
+  <meta property="og:title" content="SD N Rawa Gempol — Portal Resmi & SPMB Daring">
+  <meta property="og:description" content="Profil sekolah, informasi akademik, dan pendaftaran murid baru secara daring.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>(function(){try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang');document.documentElement.dataset.tema=t}catch(e){}})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://drive.google.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/app.css?v=1.0.0">
+  <script src="./js/config.js?v=1.0.0"></script>
+  <script defer src="./js/core.js?v=1.0.0"></script>
+  <script defer src="./js/publik.js?v=1.0.0"></script>
+</head>
+<body>
+  <a class="sr" href="#utama">Lompat ke konten utama</a>
+
+  <div class="topbar">
+    <div class="wadah">
+      <div class="topbar-info">
+        <span class="info-panjang" data-isi="alamat-ringkas"><svg class="ik"><use href="#i-lokasi"/></svg> Jl. Gaga Kecil, Desa Gempol Sari, Sepatan Timur</span>
+        <span data-isi="telepon-wadah" hidden><svg class="ik"><use href="#i-telp"/></svg> <span data-isi="telepon"></span></span>
+        <span><svg class="ik"><use href="#i-surel"/></svg> <a data-isi="email-link" href="mailto:sdnegerirawagempol@gmail.com">sdnegerirawagempol@gmail.com</a></span>
+      </div>
+      <div class="topbar-aksi">
+        <a href="#cek" data-aksi="cek"><svg class="ik"><use href="#i-cari"/></svg><span>Cek Status SPMB</span></a>
+        <a href="./admin.html"><svg class="ik"><use href="#i-kunci"/></svg><span>Login Admin</span></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="wadah">
+      <a class="merek" href="#beranda" aria-label="SD N Rawa Gempol — Beranda">
+        <span class="merek-logo" data-isi="logo"><svg class="ik"><use href="#i-perisai"/></svg></span>
+        <span><span class="merek-nama" data-isi="nama-sekolah">SD N Rawa Gempol</span><span class="merek-sub">Kab. Tangerang · Banten</span></span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#beranda" class="aktif">Beranda</a><a href="#profil">Profil</a><a href="#guru">Guru &amp; Tendik</a><a href="#jadwal">Jadwal</a>
+        <a href="#ekskul">Ekskul</a><a href="#spmb">SPMB</a><a href="#pengumuman">Pengumuman</a><a href="#kontak">Kontak</a>
+      </nav>
+      <div class="header-aksi">
+        <button class="btn-ikon" data-pasang-app hidden aria-label="Pasang aplikasi di HP" title="Pasang aplikasi"><svg class="ik"><use href="#i-ponsel"/></svg></button>
+        <button class="btn-ikon" data-tema-ikon data-aksi="tema" aria-label="Ganti mode"></button>
+        <button class="btn btn-emas" data-aksi="daftar">Daftar SPMB <svg class="ik"><use href="#i-panah"/></svg></button>
+        <button class="btn-ikon tombol-menu" data-aksi="menu" aria-label="Buka menu" aria-expanded="false"><svg class="ik"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="laci-nav" id="laci-nav" aria-hidden="true">
+    <nav aria-label="Menu ponsel">
+      <div class="merek" style="margin-bottom:12px"><span class="merek-logo"><svg class="ik"><use href="#i-perisai"/></svg></span><span class="merek-nama">Menu</span></div>
+      <a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#guru">Guru &amp; Tendik</a><a href="#jadwal">Jadwal Pelajaran</a><a href="#ekskul">Ekstrakurikuler</a>
+      <a href="#spmb">SPMB</a><a href="#pengumuman">Pengumuman</a><a href="#kontak">Kontak</a><a href="#cek" data-aksi="cek">Cek Status SPMB</a><a href="./admin.html">Login Admin</a>
+      <button class="btn btn-emas btn-blok" style="margin-top:12px" data-aksi="daftar">Daftar SPMB</button>
+      <button class="btn btn-garis btn-blok" data-pasang-app hidden>Pasang Aplikasi di HP</button>
+    </nav>
+  </div>
+
+  <main id="utama">
+    <section class="hero" id="beranda">
+      <div class="wadah">
+        <div class="muncul">
+          <div class="label-emas" data-isi="label-hero">Penerimaan Murid Baru 2027/2028</div>
+          <h1 data-isi="judul-hero">Belajar Bermakna, <em>Tumbuh Berkarakter.</em></h1>
+          <p class="hero-sub" data-isi="sub-hero">Sekolah dasar negeri yang aman, ramah, dan berprestasi di Sepatan Timur.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primer" data-aksi="daftar">Daftar SPMB Sekarang <svg class="ik"><use href="#i-panah"/></svg></button>
+            <button class="btn btn-garis" data-aksi="cek">Cek Status Pendaftaran</button>
+          </div>
+          <div class="penanda-spmb tutup" data-isi="penanda-spmb"><span class="titik"></span><span>Memuat status SPMB…</span></div>
+        </div>
+        <div class="hero-foto muncul">
+          <div class="bingkai" data-isi="foto-hero"><svg class="ik"><use href="#i-topi"/></svg></div>
+          <div class="lencana-akreditasi"><span class="ikon-bulat"><svg class="ik"><use href="#i-bintang"/></svg></span><span><b data-isi="akreditasi">Terakreditasi B</b><small class="teks-2" data-isi="npsn">NPSN 20602847</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pita-keunggulan wadah"><div class="isi" id="unggul" aria-label="Keunggulan sekolah"></div></div>
+
+    <section class="bagian" id="profil">
+      <div class="wadah">
+        <div class="tentang">
+          <div class="muncul">
+            <div class="label-emas">Tentang Sekolah</div>
+            <h2 class="judul-bagian" data-isi="judul-sejarah">Unggul dalam Prestasi, <em>Santun dalam Pekerti</em></h2>
+            <p class="teks-2" style="margin-top:14px" data-isi="sejarah">SD N Rawa Gempol berkomitmen menciptakan ekosistem belajar yang inklusif, menyenangkan, dan berorientasi pada karakter sejak dini.</p>
+            <a class="btn btn-primer" href="#guru" style="margin-top:10px">Kenali Guru Kami <svg class="ik"><use href="#i-panah"/></svg></a>
+          </div>
+          <div class="tentang-foto muncul" data-isi="foto-gedung"><svg class="ik"><use href="#i-rumah"/></svg></div>
+          <div class="statistik-mini muncul" id="stat-mini"></div>
+        </div>
+        <div class="bento">
+          <div class="kartu muncul"><div class="label-emas">Sambutan Kepala Sekolah</div><div class="sambutan" id="sambutan"></div></div>
+          <div class="kartu bento-visi muncul"><div class="label-emas">Visi Sekolah</div><blockquote data-isi="visi">“Terwujudnya Peserta Didik yang Beriman, Berprestasi, Mandiri, dan Berwawasan Lingkungan.”</blockquote></div>
+          <div class="kartu muncul"><div class="label-emas">Misi Sekolah</div><ol class="daftar-nomor" id="misi"></ol></div>
+          <div class="kartu muncul"><div class="label-emas">Tujuan Sekolah</div><ol class="daftar-nomor" id="tujuan"></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian krem" id="guru">
+      <div class="wadah">
+        <div class="bagian-kepala muncul"><div class="label-emas">Pendidik &amp; Tenaga Kependidikan</div><h2>Guru &amp; Tendik</h2><p>Para pendidik yang mendampingi tumbuh kembang putra-putri Anda setiap hari.</p></div>
+        <div class="saringan" id="saring-ptk" role="tablist" aria-label="Filter kategori PTK"></div>
+        <div class="grid-ptk" id="grid-ptk" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="bagian" id="jadwal">
+      <div class="wadah">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+          <div class="muncul"><div class="label-emas">Akademik</div><h2 class="judul-bagian">Jadwal Pelajaran</h2></div>
+          <button class="btn btn-garis btn-kecil" data-aksi="cetak-jadwal"><svg class="ik"><use href="#i-cetak"/></svg> Cetak / Unduh PDF</button>
+        </div>
+        <div class="tab-kelas" id="tab-kelas" role="tablist" aria-label="Pilih kelas"></div>
+        <div class="saringan" id="saring-hari" style="margin-top:12px" aria-label="Filter hari"></div>
+        <div id="isi-jadwal"></div>
+      </div>
+    </section>
+
+    <section class="bagian krem" id="ekskul">
+      <div class="wadah">
+        <div class="bagian-kepala muncul"><div class="label-emas">Pengembangan Diri</div><h2>Ekstrakurikuler</h2><p>Wadah minat, bakat, dan karakter di luar jam pelajaran.</p></div>
+        <div class="grid-ekskul" id="grid-ekskul"></div>
+      </div>
+    </section>
+
+    <section class="pita-statistik" id="statistik" aria-label="Statistik sekolah"><div class="wadah" id="isi-statistik"></div></section>
+
+    <section class="bagian" id="spmb">
+      <div class="wadah blok-spmb">
+        <div class="foto muncul" data-isi="foto-spmb"><svg class="ik"><use href="#i-buku"/></svg></div>
+        <div class="muncul">
+          <div class="label-emas" data-isi="label-spmb">SPMB 2027</div>
+          <h2 class="judul-bagian">Mulai Langkah Pertama Ananda Bersama Kami</h2>
+          <div style="margin-top:12px" data-isi="status-spmb"></div>
+          <div class="hitung-mundur" id="hitung-mundur" hidden></div>
+          <div class="info-spmb" id="info-spmb"></div>
+          <div class="hero-cta">
+            <button class="btn btn-emas" data-aksi="daftar">Daftar Sekarang <svg class="ik"><use href="#i-panah"/></svg></button>
+            <button class="btn btn-garis" data-aksi="syarat">Lihat Persyaratan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian krem" id="pengumuman">
+      <div class="wadah">
+        <div class="bagian-kepala muncul"><div class="label-emas">Informasi Terkini</div><h2>Pengumuman</h2></div>
+        <div class="grid-pengumuman" id="grid-pengumuman"></div>
+      </div>
+    </section>
+
+    <section class="bagian" id="hasil" hidden>
+      <div class="wadah" id="isi-hasil"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="kontak">
+    <div class="wadah">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-merek" data-isi="nama-sekolah">SD N Rawa Gempol</div>
+          <p style="margin-top:10px" data-isi="alamat">Jl. Gaga Kecil, Desa Gempol Sari, Kec. Sepatan Timur, Kab. Tangerang, Prov. Banten</p>
+          <p class="kecil">NPSN <span data-isi="npsn-polos">20602847</span> · Akreditasi <span data-isi="akr-polos">B</span></p>
+          <div class="sosmed" id="sosmed"></div>
+        </div>
+        <div><h4>Tautan Cepat</h4><ul><li><a href="#profil">Profil Sekolah</a></li><li><a href="#guru">Guru &amp; Tendik</a></li><li><a href="#jadwal">Jadwal Pelajaran</a></li><li><a href="#spmb">Info SPMB</a></li><li><a href="#cek" data-aksi="cek">Cek Status SPMB</a></li><li><a href="./admin.html">Login Admin</a></li></ul></div>
+        <div><h4>Portal Resmi Pendidikan</h4><ul class="portal-resmi" id="portal-resmi"></ul></div>
+        <div><h4>Kontak</h4><ul id="kontak-list"><li><a data-isi="email-link" href="mailto:sdnegerirawagempol@gmail.com">sdnegerirawagempol@gmail.com</a></li></ul></div>
+      </div>
+      <div class="footer-bawah"><span>© <span data-isi="tahun">2027</span> <span data-isi="nama-sekolah">SD N Rawa Gempol</span>. Hak cipta dilindungi.</span><span>Portal Profil Publik, Informasi Akademik &amp; SPMB Digital</span></div>
+    </div>
+  </footer>
+
+  <button class="btn btn-emas daftar-melayang" data-aksi="daftar">Daftar SPMB Sekarang <svg class="ik"><use href="#i-panah"/></svg></button>
+  <div id="area-cetak"></div>
+</body>
+</html>
