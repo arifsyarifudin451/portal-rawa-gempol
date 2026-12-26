@@ -9,6 +9,7 @@
   <meta property="og:title" content="SD N Rawa Gempol — Portal Resmi & SPMB Daring">
   <meta property="og:description" content="Profil sekolah, informasi akademik, dan pendaftaran murid baru secara daring.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="img/bagikan.jpg">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -19,12 +20,18 @@
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://drive.google.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/app.css?v=1.0.0">
-  <script src="./js/config.js?v=1.0.0"></script>
-  <script defer src="./js/core.js?v=1.0.0"></script>
-  <script defer src="./js/publik.js?v=1.0.0"></script>
+  <link rel="stylesheet" href="./css/app.css?v=1.1.0">
+  <link rel="stylesheet" href="./css/panggung.css?v=1.1.0">
+  <link rel="stylesheet" href="./css/beranda.css?v=1.1.0">
+  <script src="./js/config.js?v=1.1.0"></script>
+  <script defer src="./js/core.js?v=1.1.0"></script>
+  <script defer src="./js/isi-panggung.js?v=1.1.0"></script>
+  <script defer src="./js/panggung.js?v=1.1.0"></script>
+  <script defer src="./js/publik-tambahan.js?v=1.1.0"></script>
+  <script defer src="./js/publik.js?v=1.1.0"></script>
 </head>
-<body>
+<body class="beranda">
+  <div class="wallpaper-beranda" aria-hidden="true"></div>
   <a class="sr" href="#utama">Lompat ke konten utama</a>
 
   <div class="topbar">
@@ -35,13 +42,14 @@
         <span><svg class="ik"><use href="#i-surel"/></svg> <a data-isi="email-link" href="mailto:sdnegerirawagempol@gmail.com">sdnegerirawagempol@gmail.com</a></span>
       </div>
       <div class="topbar-aksi">
+        <a href="#cek-pip"><svg class="ik"><use href="#i-kartu"/></svg><span>Cek PIP</span></a>
         <a href="#cek" data-aksi="cek"><svg class="ik"><use href="#i-cari"/></svg><span>Cek Status SPMB</span></a>
         <a href="./admin.html"><svg class="ik"><use href="#i-kunci"/></svg><span>Login Admin</span></a>
       </div>
     </div>
   </div>
 
-  <header class="header" id="header">
+  <header class="header" id="header" data-pg-kepala>
     <div class="wadah">
       <a class="merek" href="#beranda" aria-label="SD N Rawa Gempol — Beranda">
         <span class="merek-logo" data-isi="logo"><svg class="ik"><use href="#i-perisai"/></svg></span>
@@ -54,7 +62,7 @@
       <div class="header-aksi">
         <button class="btn-ikon" data-pasang-app hidden aria-label="Pasang aplikasi di HP" title="Pasang aplikasi"><svg class="ik"><use href="#i-ponsel"/></svg></button>
         <button class="btn-ikon" data-tema-ikon data-aksi="tema" aria-label="Ganti mode"></button>
-        <button class="btn btn-emas" data-aksi="daftar">Daftar SPMB <svg class="ik"><use href="#i-panah"/></svg></button>
+        <button class="btn btn-emas" data-aksi="daftar" data-pg-tetap>Daftar SPMB <svg class="ik"><use href="#i-panah"/></svg></button>
         <button class="btn-ikon tombol-menu" data-aksi="menu" aria-label="Buka menu" aria-expanded="false"><svg class="ik"><use href="#i-menu"/></svg></button>
       </div>
     </div>
@@ -63,31 +71,40 @@
     <nav aria-label="Menu ponsel">
       <div class="merek" style="margin-bottom:12px"><span class="merek-logo"><svg class="ik"><use href="#i-perisai"/></svg></span><span class="merek-nama">Menu</span></div>
       <a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#guru">Guru &amp; Tendik</a><a href="#jadwal">Jadwal Pelajaran</a><a href="#ekskul">Ekstrakurikuler</a>
-      <a href="#spmb">SPMB</a><a href="#pengumuman">Pengumuman</a><a href="#kontak">Kontak</a><a href="#cek" data-aksi="cek">Cek Status SPMB</a><a href="./admin.html">Login Admin</a>
+      <a href="#peserta-didik">Peserta Didik</a><a href="#spmb">SPMB</a><a href="#cek-pip">Cek Penerima PIP</a><a href="#pengumuman">Pengumuman</a><a href="#kontak">Kontak</a><a href="#cek" data-aksi="cek">Cek Status SPMB</a><a href="./admin.html">Login Admin</a>
       <button class="btn btn-emas btn-blok" style="margin-top:12px" data-aksi="daftar">Daftar SPMB</button>
       <button class="btn btn-garis btn-blok" data-pasang-app hidden>Pasang Aplikasi di HP</button>
     </nav>
   </div>
 
   <main id="utama">
-    <section class="hero" id="beranda">
-      <div class="wadah">
-        <div class="muncul">
-          <div class="label-emas" data-isi="label-hero">Penerimaan Murid Baru 2027/2028</div>
-          <h1 data-isi="judul-hero">Belajar Bermakna, <em>Tumbuh Berkarakter.</em></h1>
-          <p class="hero-sub" data-isi="sub-hero">Sekolah dasar negeri yang aman, ramah, dan berprestasi di Sepatan Timur.</p>
-          <div class="hero-cta">
-            <button class="btn btn-primer" data-aksi="daftar">Daftar SPMB Sekarang <svg class="ik"><use href="#i-panah"/></svg></button>
-            <button class="btn btn-garis" data-aksi="cek">Cek Status Pendaftaran</button>
+    <div id="beranda">
+      <section class="panggung" id="panggung" data-fase="0" data-mesin="js/panggung3d.js?v=1.1.0" data-gambar="img/3d/" aria-label="Kenali SD N Rawa Gempol">
+        <div class="pg-layar">
+          <div class="pg-latar" aria-hidden="true"><div class="pg-sapuan"></div></div>
+          <div class="pg-nama" aria-hidden="true"></div>
+          <img class="pg-foto" alt="" width="1400" height="640">
+          <canvas></canvas>
+          <div class="pg-atas" data-f="0">
+            <div><p class="pg-fakta"><span class="penanda-spmb tutup" data-isi="penanda-spmb"><span class="titik"></span><span>Memuat status SPMB…</span></span></p><h1 data-isi="judul-hero">Belajar Bermakna, <em>Tumbuh Berkarakter.</em></h1></div>
+            <p class="pg-teks"><span data-isi="sub-hero">Sekolah dasar negeri yang aman, ramah, dan berprestasi di Sepatan Timur.</span> <span class="pg-akr" data-isi="akreditasi">Terakreditasi B</span> · <span data-isi="npsn">NPSN 20602847</span></p>
           </div>
-          <div class="penanda-spmb tutup" data-isi="penanda-spmb"><span class="titik"></span><span>Memuat status SPMB…</span></div>
+          <div class="pg-bawah" data-f="0">
+            <div class="pg-harga" hidden aria-live="polite"></div>
+            <div class="pg-putar">
+              <button type="button" class="pg-btn pg-ikon" data-putar="-1" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div class="pg-pilihan" role="tablist" aria-label="Pilihan di panggung"></div>
+              <button type="button" class="pg-btn pg-ikon" data-putar="1" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+            <div class="pg-aksi"><a class="pg-btn pg-utama" href="#spmb" data-aksi="daftar">Daftar SPMB</a><button type="button" class="pg-btn" data-buka>Lihat Isinya</button></div>
+          </div>
+          <div class="pg-cerita" id="panggung-isi" data-f="1"><p class="pg-kalimat"></p><p class="pg-catatan">Ilustrasi 3D. Angka di panggung diambil langsung dari data sekolah.</p></div>
+          <img class="pg-foto-isi" alt="" width="1500" height="950" loading="lazy">
+          <svg class="pg-garis" aria-hidden="true"></svg><ul class="pg-label"></ul>
+          <div class="pg-panel" data-f="2"></div>
         </div>
-        <div class="hero-foto muncul">
-          <div class="bingkai" data-isi="foto-hero"><svg class="ik"><use href="#i-topi"/></svg></div>
-          <div class="lencana-akreditasi"><span class="ikon-bulat"><svg class="ik"><use href="#i-bintang"/></svg></span><span><b data-isi="akreditasi">Terakreditasi B</b><small class="teks-2" data-isi="npsn">NPSN 20602847</small></span></div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <div class="pita-keunggulan wadah"><div class="isi" id="unggul" aria-label="Keunggulan sekolah"></div></div>
 
@@ -117,6 +134,13 @@
         <div class="bagian-kepala muncul"><div class="label-emas">Pendidik &amp; Tenaga Kependidikan</div><h2>Guru &amp; Tendik</h2><p>Para pendidik yang mendampingi tumbuh kembang putra-putri Anda setiap hari.</p></div>
         <div class="saringan" id="saring-ptk" role="tablist" aria-label="Filter kategori PTK"></div>
         <div class="grid-ptk" id="grid-ptk" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="bagian" id="peserta-didik" hidden>
+      <div class="wadah">
+        <div class="bagian-kepala muncul"><div class="label-emas">Data Pokok Pendidikan</div><h2>Peserta Didik</h2><p>Jumlah peserta didik aktif per rombongan belajar. Data pribadi siswa tidak ditampilkan.</p></div>
+        <div class="pd-wadah" id="isi-peserta-didik"></div>
       </div>
     </section>
 
@@ -158,6 +182,27 @@
       </div>
     </section>
 
+    <section class="bagian pip-bagian" id="cek-pip" hidden>
+      <div class="wadah pip-grid">
+        <div class="muncul">
+          <div class="label-emas">Program Indonesia Pintar</div>
+          <h2 class="judul-bagian">Cek Penerima <em>PIP</em> Jenjang SD</h2>
+          <p class="teks-2" style="margin-top:12px">Masukkan NISN dan NIK peserta didik untuk melihat status penerimaan dan pencairan bantuan PIP di SD N Rawa Gempol.</p>
+          <ul class="pip-langkah"><li><b>1</b><span>Siapkan NISN (10 digit) dan NIK (16 digit) sesuai Kartu Keluarga.</span></li><li><b>2</b><span>Ketik kode verifikasi pada gambar.</span></li><li><b>3</b><span>Cocokkan juga hasilnya di situs resmi SIPINTAR.</span></li></ul>
+          <p class="pip-info kecil" data-isi="pip-info"></p>
+        </div>
+        <div class="kartu pip-kartu muncul">
+          <form id="f-pip" novalidate autocomplete="off">
+            <div class="field"><label for="pip-nisn">NISN</label><input id="pip-nisn" name="pip_nisn" inputmode="numeric" maxlength="10" placeholder="10 digit" required><small class="pesan-galat"></small></div>
+            <div class="field"><label for="pip-nik">NIK</label><input id="pip-nik" name="pip_nik" inputmode="numeric" maxlength="16" placeholder="16 digit" required><small class="pesan-galat"></small></div>
+            <div class="field pip-captcha" hidden><label for="pip-kode">Kode verifikasi</label><div class="pip-captcha-baris"><img id="pip-gambar" alt="Gambar kode verifikasi" width="200" height="72" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='72'/%3E"><button type="button" class="btn-ikon" id="pip-segar" aria-label="Muat kode baru" title="Muat kode baru"><svg class="ik"><use href="#i-segar"/></svg></button></div><input id="pip-kode" name="captcha" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ketik kode pada gambar"><small class="pesan-galat"></small><small class="bantuan" id="pip-petunjuk"></small></div>
+            <button class="btn btn-primer btn-blok" type="submit"><svg class="ik"><use href="#i-cari"/></svg> Cek Penerima PIP</button>
+          </form>
+          <div id="hasil-pip" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="bagian krem" id="pengumuman">
       <div class="wadah">
         <div class="bagian-kepala muncul"><div class="label-emas">Informasi Terkini</div><h2>Pengumuman</h2></div>
@@ -179,7 +224,7 @@
           <p class="kecil">NPSN <span data-isi="npsn-polos">20602847</span> · Akreditasi <span data-isi="akr-polos">B</span></p>
           <div class="sosmed" id="sosmed"></div>
         </div>
-        <div><h4>Tautan Cepat</h4><ul><li><a href="#profil">Profil Sekolah</a></li><li><a href="#guru">Guru &amp; Tendik</a></li><li><a href="#jadwal">Jadwal Pelajaran</a></li><li><a href="#spmb">Info SPMB</a></li><li><a href="#cek" data-aksi="cek">Cek Status SPMB</a></li><li><a href="./admin.html">Login Admin</a></li></ul></div>
+        <div><h4>Tautan Cepat</h4><ul><li><a href="#profil">Profil Sekolah</a></li><li><a href="#guru">Guru &amp; Tendik</a></li><li><a href="#jadwal">Jadwal Pelajaran</a></li><li><a href="#spmb">Info SPMB</a></li><li><a href="#peserta-didik">Peserta Didik</a></li><li><a href="#cek" data-aksi="cek">Cek Status SPMB</a></li><li><a href="#cek-pip">Cek Penerima PIP</a></li><li><a href="./admin.html">Login Admin</a></li></ul></div>
         <div><h4>Portal Resmi Pendidikan</h4><ul class="portal-resmi" id="portal-resmi"></ul></div>
         <div><h4>Kontak</h4><ul id="kontak-list"><li><a data-isi="email-link" href="mailto:sdnegerirawagempol@gmail.com">sdnegerirawagempol@gmail.com</a></li></ul></div>
       </div>
@@ -187,7 +232,7 @@
     </div>
   </footer>
 
-  <button class="btn btn-emas daftar-melayang" data-aksi="daftar">Daftar SPMB Sekarang <svg class="ik"><use href="#i-panah"/></svg></button>
+  <button class="btn btn-emas daftar-melayang" data-aksi="daftar" data-pg-sembunyi>Daftar SPMB Sekarang <svg class="ik"><use href="#i-panah"/></svg></button>
   <div id="area-cetak"></div>
 </body>
 </html>

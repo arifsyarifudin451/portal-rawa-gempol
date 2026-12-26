@@ -35,6 +35,7 @@
     telp: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z',
     surel: 'M3 5h18v14H3zM3 6l9 7 9-7', lokasi: 'M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', kalender: 'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4', jam: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
     centang: 'M5 12l5 5L20 7', centangBulat: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6', awas: 'M12 3 2 20h20L12 3zM12 10v4M12 17h.01', info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01',
+    kartu: 'M3 6h18v12H3zM3 10h18M7 15h4', arsip: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
     unggah: 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4', unduh: 'M12 4v12M7 11l5 5 5-5M4 20h16', cetak: 'M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z', berkas: 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6',
     grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',
     bank: 'M3 10h18L12 4 3 10zM5 10v8M9 10v8M15 10v8M19 10v8M3 20h18', stamp: 'M8 15h8M5 19h14M12 3a3 3 0 0 0-3 3c0 2 1.5 3 1.5 5v2h3v-2c0-2 1.5-3 1.5-5a3 3 0 0 0-3-3z', gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
@@ -73,6 +74,22 @@
   function ApiError(code, message, fields) { this.code = code || 'SERVER'; this.message = message || 'Terjadi kesalahan.'; this.fields = fields || null; }
   ApiError.prototype = Object.create(Error.prototype);
 
+  /* ------------------------------------------------------------ Mode demo (skill appweb-demo-mandiri)
+     Aktif bila ?demo=1, CONFIG.DEMO === true, atau CONFIG.DEMO === 'otomatis' dan URL API kosong.
+     Backend asli dijalankan di peramban (demo/*.js) dan dimuat HANYA saat mode demo. Bila berkas demo
+     tidak ada (paket produksi), aplikasi kembali ke server biasa. */
+  function modeDemo() { return /[?&]demo=1(&|$)/.test(location.search) || CFG.DEMO === true || (CFG.DEMO === 'otomatis' && !CFG.GAS_API_URL); }
+  function muatSkrip(src) { return new Promise(function (ok, gagal) { var s = D.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { gagal(new Error('Gagal memuat ' + src)); }; D.head.appendChild(s); }); }
+  var _demo = null;
+  function siapDemo() {
+    if (_demo) return _demo;
+    if (!modeDemo()) return (_demo = Promise.resolve(false));
+    var v = '?v=' + (CFG.VERSI || '1.1.0');
+    var muat = W.DemoServer ? Promise.resolve() : ['demo/gas-sim.js', 'demo/backend.js', 'demo/aset-benih.js', 'js/demo.js'].reduce(function (p, s) { return p.then(function () { return muatSkrip(s + v); }); }, Promise.resolve());
+    return (_demo = muat.then(function () { return W.DemoServer.siap(); }).then(function () { API.demo = true; return true; },
+      function (e) { if (W.console) console.warn('Mode demo tidak tersedia, memakai server biasa:', e.message); return false; }));
+  }
+
   var API = {
     token: '', putus: false, lastMs: 0, versiServer: '', onAuth: null,
     panggil: function (action, payload, o) {
@@ -100,7 +117,8 @@
     },
     _kirim: function (req, o, coba) {
       var self = this;
-      if (CFG.DEMO && W.DemoServer) return W.DemoServer.kirim(req);
+      if (!this._demoDicek && modeDemo()) return siapDemo().then(function () { self._demoDicek = true; return self._kirim(req, o, coba); });
+      if (this.demo && W.DemoServer) return W.DemoServer.kirim(req);
       if (!CFG.GAS_API_URL) return Promise.reject(new ApiError('SETUP', 'URL API belum diisi di js/config.js.'));
       var ctrl = W.AbortController ? new AbortController() : null;
       var batas = setTimeout(function () { if (ctrl) ctrl.abort(); }, o.batasMs || 45000);
@@ -122,7 +140,7 @@
         });
     },
     hangatkan: function (lingkup) {
-      if (CFG.DEMO || !CFG.GAS_API_URL) return;
+      if (CFG.DEMO || this.demo || modeDemo() || !CFG.GAS_API_URL) return;
       try { var k = 'warm_' + lingkup, t = +sessionStorage.getItem(k) || 0; if (Date.now() - t < 240000) return; sessionStorage.setItem(k, Date.now()); fetch(CFG.GAS_API_URL + '?w=' + lingkup, { mode: 'no-cors' }).catch(function () { }); } catch (e) { }
     }
   };
@@ -369,5 +387,5 @@
 
   W.Inti = { CFG: CFG, $: $, $$: $$, esc: esc, debounce: debounce, jeda: jeda, hashData: hashData, tgl: tgl, tglPendek: tglPendek, hariIni: hariIni, angka: angka, samarNama: samarNama, urlParam: urlParam,
     ik: ik, pasangSprite: pasangSprite, Muat: Muat, API: API, ApiError: ApiError, Data: Data, Q: Q, T: T, aksiBaca: aksiBaca, UI: UI, Form: Form, Tema: Tema, PWA: PWA, Berkas: Berkas,
-    muatLib: muatLib, qrDataUrl: qrDataUrl, animasiAngka: animasiAngka, amati: amati, BULAN: BULAN, HARI: HARI };
+    muatLib: muatLib, qrDataUrl: qrDataUrl, modeDemo: modeDemo, siapDemo: siapDemo, animasiAngka: animasiAngka, amati: amati, BULAN: BULAN, HARI: HARI };
 })(window, document);

@@ -176,7 +176,7 @@
   function muatModulStudio() {
     if (_studio) return _studio;
     var muat = function (src) { return new Promise(function (ok, gagal) { var s = D.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { gagal(new Error('Gagal memuat ' + src)); }; D.head.appendChild(s); }); };
-    return (_studio = (W.qrcode ? Promise.resolve() : muat('./js/qr.js?v=1.0.0')).then(function () { return muat('./js/docgen.js?v=1.0.0'); }).then(function () { return muat('./js/studio.js?v=1.0.0'); }));
+    return (_studio = (W.qrcode ? Promise.resolve() : muat('./js/qr.js?v=1.1.0')).then(function () { return muat('./js/docgen.js?v=1.1.0'); }).then(function () { return muat('./js/studio.js?v=1.1.0'); }));
   }
 
   /* ============================ GRAFIK SVG ============================ */

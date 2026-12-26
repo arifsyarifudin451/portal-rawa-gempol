@@ -10,7 +10,7 @@
   var IKON_UNGGUL = { buku: 'buku', guru: 'guru', bola: 'piala', perisai: 'perisai', layar: 'layar' };
 
   function muatSkrip(src) { return new Promise(function (ok, gagal) { var s = D.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { gagal(new Error('Gagal memuat ' + src)); }; D.head.appendChild(s); }); }
-  function pastikanQR() { return W.qrcode ? Promise.resolve() : muatSkrip('./js/qr.js?v=1.0.0'); }
+  function pastikanQR() { return W.qrcode ? Promise.resolve() : muatSkrip('./js/qr.js?v=1.1.0'); }
   function isi(k, html) { $$('[data-isi="' + k + '"]').forEach(function (el) { el.innerHTML = html; }); }
   function teksIsi(k, t) { $$('[data-isi="' + k + '"]').forEach(function (el) { el.textContent = t; }); }
   function inisial(n) { return String(n || '?').replace(/[^A-Za-z\s]/g, '').trim().split(/\s+/).slice(0, 2).map(function (s) { return s[0]; }).join('').toUpperCase() || '?'; }
@@ -94,6 +94,7 @@
     $('#misi').innerHTML = (p.misi || []).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('');
     $('#tujuan').innerHTML = (p.tujuan || []).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('');
     renderPTK(); renderJadwal(); renderEkskul(); renderStatistik(st); renderSPMB(sp, s); renderPengumuman(); renderHasil(); renderFooter(d);
+    if (W.BerandaV11) W.BerandaV11(d);   // v1.1: panggung 3D, peserta didik, cek PIP, wallpaper (publik-tambahan.js)
     if (location.hash === '#hasil' && d.hasil && !W.__gulirHasil) { W.__gulirHasil = 1; setTimeout(function () { var h = $('#hasil'); $$('.muncul', h).forEach(function (e) { e.classList.add('terlihat'); }); h.scrollIntoView({ block: 'start' }); }, 60); }
   }
   function spmbAkanBuka(sp) { return sp.status === 'BUKA' && sp.tglBuka && I.hariIni() < sp.tglBuka; }

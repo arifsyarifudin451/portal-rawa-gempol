@@ -1,9 +1,11 @@
 /* sw.js — service worker Portal SD N Rawa Gempol.
    Aset statis: cache-dulu + segarkan di latar. Navigasi: jaringan-dulu, cadangan offline.
    Permintaan ke API Google Apps Script TIDAK PERNAH di-cache. Naikkan VERSI setiap rilis. */
-var VERSI = 'rg-1.0.0';
-var ASET = ['./', './index.html', './admin.html', './css/app.css?v=1.0.0', './css/admin.css?v=1.0.0', './js/config.js?v=1.0.0', './js/core.js?v=1.0.0', './js/publik.js?v=1.0.0',
-  './js/admin.js?v=1.0.0', './js/admin-modul.js?v=1.0.0', './js/qr.js?v=1.0.0', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg'];
+var VERSI = 'rg-1.1.0';
+var ASET = ['./', './index.html', './admin.html', './css/app.css?v=1.1.0', './css/admin.css?v=1.1.0', './css/panggung.css?v=1.1.0', './css/beranda.css?v=1.1.0', './js/config.js?v=1.1.0', './js/core.js?v=1.1.0',
+  './js/isi-panggung.js?v=1.1.0', './js/panggung.js?v=1.1.0', './js/publik-tambahan.js?v=1.1.0', './js/publik.js?v=1.1.0',
+  './js/admin.js?v=1.1.0', './js/admin-modul.js?v=1.1.0', './js/admin-tambahan.js?v=1.1.0', './js/qr.js?v=1.1.0', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.svg'];
+/* js/panggung3d.js & img/3d/* sengaja tidak dipasang di awal: disimpan saat pertama dipakai beranda (panel Admin tidak ikut mengunduhnya) */
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(ASET); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== VERSI; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
